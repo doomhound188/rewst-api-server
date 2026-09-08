@@ -1,0 +1,20 @@
+# Normalize line endings in the repository to LF.
+#
+# This tree was cloned from a Windows workstation, which left every text file
+# with CRLF endings while the working copy on Linux writes LF. The result was a
+# permanent 10-file / 933+/933- diff carrying no semantic change at all
+# (`git diff --ignore-cr-at-eol` was empty), which would otherwise reappear on
+# every file touch.
+#
+# `* text=auto` stores text as LF in the repository and checks it out per
+# platform, so the churn cannot recur.
+* text=auto
+
+# Explicitly binary, so they are never line-ending converted.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
